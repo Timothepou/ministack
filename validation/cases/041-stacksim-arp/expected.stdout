@@ -1,0 +1,30 @@
+1.000000 arp   recv who-has 10.0.0.1 tell 10.0.0.2
+1.000000 arp   send 10.0.0.1 is-at 02:00:00:00:00:01
+1.001000 arp   recv who-has 10.0.0.9 tell 10.0.0.3
+1.002000 arp   recv gratuitous 10.0.0.2 is-at 02:00:00:00:00:02
+1.003000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:22
+1.004000 arp   recv probe who-has 10.0.0.1
+1.004000 arp   send 10.0.0.1 is-at 02:00:00:00:00:01
+1.005000 arp   recv gratuitous 10.0.0.1 is-at 02:00:00:00:00:66
+1.005000 arp   address conflict: 02:00:00:00:00:66 claims 10.0.0.1
+1.006000 arp   recv op 9
+1.007000 drop  malformed ARP packet
+70.000000 icmp  echo request from 10.0.0.2 id=1 seq=1
+70.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+--
+host alpha 10.0.0.1/24 02:00:00:00:00:01 mtu 1500
+frames: rx 10 (561 bytes) tx 3 (180 bytes) dropped 1 not-for-us 1 bad-cksum 0
+arp: rx 8 tx 3
+ip: rx 1 fwd 0 frag-out 0 reasm 0 no-route 0 ttl-exceeded 0
+icmp: rx 1 tx 1  udp: rx 0 tx 0  dns: 0 queries
+tcp: in 0 out 0 retrans 0 rst 0 bad-cksum 0 dropped 0
+reasm: completed 0 timeouts 0 evicted 0 overlaps 0 errors 0 pending 0
+arp cache:
+  10.0.0.5        02:00:00:00:00:05 age 68s (expired)
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+  default via 10.0.0.254 dev eth0 metric 0
+tcp connections: 0
+#1 1.000000 ARP 10.0.0.1 is-at 02:00:00:00:00:01
+#2 1.004000 ARP 10.0.0.1 is-at 02:00:00:00:00:01
+#3 70.000000 ARP who-has 10.0.0.2 tell 10.0.0.1

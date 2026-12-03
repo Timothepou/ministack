@@ -1,0 +1,43 @@
+1.000000 ping  echo request to 10.0.0.2 seq=1
+1.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+1.000500 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.000500 arp   resolved 10.0.0.2, sent 1 queued packet(s)
+1.001500 ping  reply from 10.0.0.2 seq=1 bytes=16 time=0.001500
+2.000000 ping  echo request to 10.0.0.2 seq=2
+2.000400 ping  reply from 10.0.0.2 seq=2 bytes=16 time=0.000400
+3.000000 ping  echo request to 10.0.0.2 seq=3
+5.000000 app   connecting to 10.0.0.2:7
+5.000000 tcp   conn 1 10.0.0.1:40000-10.0.0.2:7 iss=5000
+5.000000 tcp   conn 1 CLOSED -> SYN_SENT
+5.001000 tcp   conn 1 SYN_SENT -> ESTABLISHED
+5.001000 app   conn 1 established
+5.003000 app   conn 1 received 11 bytes "hello world"
+5.003000 tcp   conn 1 ESTABLISHED -> FIN_WAIT_1
+5.010000 tcp   conn 1 FIN_WAIT_1 -> FIN_WAIT_2
+5.010000 tcp   conn 1 FIN_WAIT_2 -> TIME_WAIT
+5.010000 app   conn 1 peer closed
+25.010000 tcp   conn 1 TIME_WAIT -> CLOSED
+25.010000 app   conn 1 closed
+--
+host client 10.0.0.1/24 02:00:00:00:00:01 mtu 1500
+frames: rx 8 (485 bytes) tx 9 (542 bytes) dropped 0 not-for-us 0 bad-cksum 0
+arp: rx 1 tx 1
+ip: rx 7 fwd 0 frag-out 0 reasm 0 no-route 0 ttl-exceeded 0
+icmp: rx 3 tx 3  udp: rx 0 tx 0  dns: 0 queries
+tcp: in 4 out 5 retrans 0 rst 0 bad-cksum 0 dropped 0
+reasm: completed 0 timeouts 0 evicted 0 overlaps 0 errors 0 pending 0
+ping: 3 sent, 2 received
+arp cache:
+  10.0.0.2        02:00:00:00:00:02 age 28s
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+tcp connections: 0
+#1 1.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#2 1.000500 IP 10.0.0.1 > 10.0.0.2: ICMP echo request id 19795 seq 1 len 16
+#3 2.000000 IP 10.0.0.1 > 10.0.0.2: ICMP echo request id 19795 seq 2 len 16
+#4 3.000000 IP 10.0.0.1 > 10.0.0.2: ICMP echo request id 19795 seq 3 len 16
+#5 5.000000 IP 10.0.0.1.40000 > 10.0.0.2.7: TCP [S] seq 5000 win 8192 <mss 1460> len 0
+#6 5.001000 IP 10.0.0.1.40000 > 10.0.0.2.7: TCP [.] seq 5001 ack 9001 win 8192 len 8
+#7 5.001000 IP 10.0.0.1.40000 > 10.0.0.2.7: TCP [P.] seq 5009 ack 9001 win 8192 len 3
+#8 5.003000 IP 10.0.0.1.40000 > 10.0.0.2.7: TCP [F.] seq 5012 ack 9012 win 8192 len 0
+#9 5.010000 IP 10.0.0.1.40000 > 10.0.0.2.7: TCP [.] seq 5013 ack 9013 win 8192 len 0

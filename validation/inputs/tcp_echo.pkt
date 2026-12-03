@@ -1,0 +1,19 @@
+# Session TCP vers le service d'écho (port 7) d'alpha, segments multiples et désordre.
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=S seq=1000000 win=65535 mss=100 ws=3
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=A seq=1000001 ack=1001 win=8192
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=PA seq=1000001 ack=1001 win=8192 data=fill:250
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=A seq=1000251 ack=1251 win=8192
+# segment en avance (hors séquence) puis le trou
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=PA seq=1000261 ack=1251 win=8192 data="0123456789"
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=PA seq=1000251 ack=1251 win=8192 data="abcdefghij"
+# retransmission partielle : seule la fin est neuve
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=PA seq=1000256 ack=1261 win=8192 data="fghijKLMNO"
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=A seq=1000266 ack=1266 win=8192
+# fenêtre du pair réduite à 2 (x8) : l'écho de 40 octets part en morceaux
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=PA seq=1000266 ack=1266 win=2 data=fill:40
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=A seq=1000306 ack=1282 win=8192
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=A seq=1000306 ack=1306 win=8192
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=FA seq=1000306 ack=1306 win=8192
+tcp src=10.0.0.2:33000 dst=10.0.0.1:7 flags=A seq=1000307 ack=1307 win=8192

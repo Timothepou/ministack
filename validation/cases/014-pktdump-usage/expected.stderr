@@ -1,0 +1,6 @@
+pktdump: unknown option -z
+usage: pktdump [-v] [-x] [-s] [-q] [-c COUNT] [-p PROTO[,PROTO...]] FILE
+pktdump: option -c requires an argument
+usage: pktdump [-v] [-x] [-s] [-q] [-c COUNT] [-p PROTO[,PROTO...]] FILE
+pktdump: unknown protocol 'bogus'
+usage: pktdump [-v] [-x] [-s] [-q] [-c COUNT] [-p PROTO[,PROTO...]] FILE

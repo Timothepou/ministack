@@ -1,0 +1,22 @@
+# Fragments IPv4 destinés à alpha (10.0.0.1).
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+# id 10 : écho UDP de 24 octets en deux fragments, dans l'ordre
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=10 mf data=hex:13880007002000000102030405060708
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=10 off=16 data="0123456789abcdef"
+# id 11 : trois fragments dans le désordre
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=11 off=24 data="tail"
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=11 mf off=8 data="AAAAAAAABBBBBBBB"
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=11 mf data=hex:13890007001c0000
+# id 12 : chevauchement, le dernier arrivé l'emporte
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=12 mf data=hex:138a0007001400000000000000000000
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=12 mf off=8 data="xxxxxxxx"
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=12 off=16 data="ENDS"
+# id 13 : premier fragment seul (expiration avec ICMP)
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=13 mf data=hex:138b000700300000
+# id 14 : dernier fragment seul (expiration sans ICMP)
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=14 off=64 data="lonely"
+# id 15 : fragment non final de longueur impaire, puis derniers fragments contradictoires
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=15 mf data="odd"
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=16 off=8 data="12345678"
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=16 off=16 data="12345678"

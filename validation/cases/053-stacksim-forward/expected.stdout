@@ -1,0 +1,76 @@
+1.000000 ip    forward 10.0.0.2 > 192.168.1.10 via 10.0.0.254 ttl 63
+1.001000 ip    forward 10.0.0.2 > 192.168.1.10 via 10.0.0.254 ttl 63
+1.001000 frag  datagram of 1228 bytes sent in 3 fragments
+1.002000 ip    datagram of 1228 bytes too big for mtu 576
+1.002000 icmp  send fragmentation needed to 10.0.0.2
+1.003000 ip    ttl exceeded for 10.0.0.2 > 192.168.1.10
+1.003000 icmp  send time exceeded in-transit to 10.0.0.2
+1.004000 ip    forward 10.0.0.2 > 192.168.7.7 via 10.0.0.253 ttl 1
+1.004000 arp   send who-has 10.0.0.253 tell 10.0.0.1
+1.005000 ip    no route to 172.16.0.1
+1.005000 icmp  send net unreachable to 10.0.0.2
+1.006000 ip    forward 10.0.0.2 > 10.0.0.3 via 10.0.0.3 ttl 63
+1.006000 arp   send who-has 10.0.0.3 tell 10.0.0.1
+1.007000 ip    no route to 172.16.0.1
+1.008000 ip    unsupported protocol 99 from 10.0.0.2
+1.008000 icmp  send protocol unreachable to 10.0.0.2
+1.009000 ip    forward 10.0.0.2 > 192.168.1.10 via 10.0.0.254 ttl 63
+1.009000 frag  datagram of 620 bytes sent in 2 fragments
+--
+host router 10.0.0.1/24 02:00:00:00:00:01 mtu 576
+frames: rx 10 (3540 bytes) tx 12 (2432 bytes) dropped 0 not-for-us 0 bad-cksum 0
+arp: rx 0 tx 2
+ip: rx 10 fwd 5 frag-out 5 reasm 0 no-route 2 ttl-exceeded 1
+icmp: rx 0 tx 4  udp: rx 0 tx 0  dns: 0 queries
+tcp: in 0 out 0 retrans 0 rst 0 bad-cksum 0 dropped 0
+reasm: completed 0 timeouts 0 evicted 0 overlaps 0 errors 0 pending 0
+arp cache:
+  10.0.0.2        02:00:00:00:00:02 static
+  10.0.0.254      02:00:00:00:00:fe static
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+  192.168.7.0/24 via 10.0.0.253 dev eth0 metric 0
+  192.168.0.0/16 via 10.0.0.254 dev eth0 metric 5
+tcp connections: 0
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 IP 10.0.0.2.1000 > 192.168.1.10.2000: UDP len 5
+    udp cksum 0xe78d [ok]
+    ip tos 0x00 ttl 63 id 1 flags [none] off 0 len 33 cksum 0xb017 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:fe type 0x0800
+#2 1.001000 IP 10.0.0.2 > 192.168.1.10: frag id 2 off 0 len 552 + proto UDP
+    ip tos 0x00 ttl 63 id 2 flags [M] off 0 len 572 cksum 0x8dfb [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:fe type 0x0800
+#3 1.001000 IP 10.0.0.2 > 192.168.1.10: frag id 2 off 552 len 552 + proto UDP
+    ip tos 0x00 ttl 63 id 2 flags [M] off 552 len 572 cksum 0x8db6 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:fe type 0x0800
+#4 1.001000 IP 10.0.0.2 > 192.168.1.10: frag id 2 off 1104 len 104 proto UDP
+    ip tos 0x00 ttl 63 id 2 flags [none] off 1104 len 124 cksum 0xaf31 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:fe type 0x0800
+#5 1.002000 IP 10.0.0.1 > 10.0.0.2: ICMP fragmentation needed mtu 576 [orig UDP 10.0.0.2.1000 > 192.168.1.10.2000]
+    icmp type 3 code 4 cksum 0x2ff4 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 56 cksum 0x66c2 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#6 1.003000 IP 10.0.0.1 > 10.0.0.2: ICMP time exceeded in-transit [orig UDP 10.0.0.2.1000 > 192.168.1.10.2000]
+    icmp type 11 code 0 cksum 0x38cf [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 56 cksum 0x66c1 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#7 1.004000 ARP who-has 10.0.0.253 tell 10.0.0.1
+    arp op 1 sha 02:00:00:00:00:01 spa 10.0.0.1 tha 00:00:00:00:00:00 tpa 10.0.0.253
+    eth 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff type 0x0806
+#8 1.005000 IP 10.0.0.1 > 10.0.0.2: ICMP net unreachable [orig UDP 10.0.0.2.1000 > 172.16.0.1.2000]
+    icmp type 3 code 0 cksum 0x2b2e [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 56 cksum 0x66c0 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#9 1.006000 ARP who-has 10.0.0.3 tell 10.0.0.1
+    arp op 1 sha 02:00:00:00:00:01 spa 10.0.0.1 tha 00:00:00:00:00:00 tpa 10.0.0.3
+    eth 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff type 0x0806
+#10 1.008000 IP 10.0.0.1 > 10.0.0.2: ICMP protocol unreachable [orig proto 99 10.0.0.2 > 10.0.0.1]
+    icmp type 3 code 2 cksum 0xbdbe [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 50 cksum 0x66c5 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#11 1.009000 IP 10.0.0.2 > 192.168.1.10: frag id 50 off 0 len 552 + proto UDP
+    ip tos 0x00 ttl 63 id 50 flags [M] off 0 len 572 cksum 0x8dcb [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:fe type 0x0800
+#12 1.009000 IP 10.0.0.2 > 192.168.1.10: frag id 50 off 552 len 48 + proto UDP
+    ip tos 0x00 ttl 63 id 50 flags [M] off 552 len 68 cksum 0x8f7e [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:fe type 0x0800

@@ -1,0 +1,11 @@
+1.000000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.001000 tcp   conn 1 10.0.0.1:7-10.0.0.2:5000 iss=1000
+1.001000 tcp   conn 1 LISTEN -> SYN_RCVD
+1.002000 tcp   conn 1 SYN_RCVD -> ESTABLISHED
+1.002000 app   conn 1 established
+1.003000 tcp   conn 2 10.0.0.1:7-10.0.0.2:5001 iss=65000
+1.003000 tcp   conn 2 LISTEN -> SYN_RCVD
+1.004000 tcp   conn 2 SYN_RCVD -> ESTABLISHED
+1.004000 app   conn 2 established
+#1 1.001000 IP 10.0.0.1.7 > 10.0.0.2.5000: TCP [S.] seq 1000 ack 2 win 4464 <mss 1460> len 0
+#2 1.003000 IP 10.0.0.1.7 > 10.0.0.2.5001: TCP [S.] seq 65000 ack 2 win 4464 <mss 1460,wscale 0> len 0

@@ -1,0 +1,61 @@
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 ARP 10.0.0.2 is-at 02:00:00:00:00:02
+    arp op 2 sha 02:00:00:00:00:02 spa 10.0.0.2 tha 02:00:00:00:00:01 tpa 10.0.0.1
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0806
+#2 1.001000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [S] seq 1000000 win 65535 <mss 100,wscale 3> len 0
+    tcp hlen 28 cksum 0xb22b [ok] urg 0
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 48 cksum 0x66c5 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#3 1.002000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [.] seq 1000001 ack 1001 win 8192 len 0
+    tcp hlen 20 cksum 0xb4a9 [ok] urg 0
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 40 cksum 0x66cc [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#4 1.003000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [P.] seq 1000001 ack 1001 win 8192 len 250
+    tcp hlen 20 cksum 0x6ce4 [ok] urg 0
+    data "abcdefghijklmnopqrstuvwxyzabcdef"...
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 290 cksum 0x65d1 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#5 1.004000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [.] seq 1000251 ack 1251 win 8192 len 0
+    tcp hlen 20 cksum 0xb2b5 [ok] urg 0
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 40 cksum 0x66ca [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#6 1.005000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [P.] seq 1000261 ack 1251 win 8192 len 10
+    tcp hlen 20 cksum 0xad8f [ok] urg 0
+    data "0123456789"
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 50 cksum 0x66bf [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#7 1.006000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [P.] seq 1000251 ack 1251 win 8192 len 10
+    tcp hlen 20 cksum 0xb7a3 [ok] urg 0
+    data "abcdefghij"
+    ip tos 0x00 ttl 64 id 6 flags [none] off 0 len 50 cksum 0x66be [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#8 1.007000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [P.] seq 1000256 ack 1261 win 8192 len 10
+    tcp hlen 20 cksum 0xdedb [ok] urg 0
+    data "fghijKLMNO"
+    ip tos 0x00 ttl 64 id 7 flags [none] off 0 len 50 cksum 0x66bd [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#9 1.008000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [.] seq 1000266 ack 1266 win 8192 len 0
+    tcp hlen 20 cksum 0xb297 [ok] urg 0
+    ip tos 0x00 ttl 64 id 8 flags [none] off 0 len 40 cksum 0x66c6 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#10 1.009000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [P.] seq 1000266 ack 1266 win 2 len 40
+    tcp hlen 20 cksum 0x6fef [ok] urg 0
+    data "abcdefghijklmnopqrstuvwxyzabcdef"...
+    ip tos 0x00 ttl 64 id 9 flags [none] off 0 len 80 cksum 0x669d [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#11 1.010000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [.] seq 1000306 ack 1282 win 8192 len 0
+    tcp hlen 20 cksum 0xb25f [ok] urg 0
+    ip tos 0x00 ttl 64 id 10 flags [none] off 0 len 40 cksum 0x66c4 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#12 1.011000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [.] seq 1000306 ack 1306 win 8192 len 0
+    tcp hlen 20 cksum 0xb247 [ok] urg 0
+    ip tos 0x00 ttl 64 id 11 flags [none] off 0 len 40 cksum 0x66c3 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#13 1.012000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [F.] seq 1000306 ack 1306 win 8192 len 0
+    tcp hlen 20 cksum 0xb246 [ok] urg 0
+    ip tos 0x00 ttl 64 id 12 flags [none] off 0 len 40 cksum 0x66c2 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#14 1.013000 IP 10.0.0.2.33000 > 10.0.0.1.7: TCP [.] seq 1000307 ack 1307 win 8192 len 0
+    tcp hlen 20 cksum 0xb245 [ok] urg 0
+    ip tos 0x00 ttl 64 id 13 flags [none] off 0 len 40 cksum 0x66c1 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800

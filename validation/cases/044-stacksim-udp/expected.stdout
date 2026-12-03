@@ -1,0 +1,53 @@
+1.000000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.001000 udp   10.0.0.2:1024 -> port 7, 4 bytes
+1.002000 udp   10.0.0.2:1025 -> port 7, 3 bytes
+1.003000 udp   10.0.0.2:1026 -> port 7, 4 bytes
+1.004000 udp   10.0.0.2:1027 -> port 7, 3 bytes
+1.005000 udp   10.0.0.2:1028 -> port 7, 1 bytes
+1.006000 udp   10.0.0.2:1029 -> port 7, 999 bytes
+1.007000 udp   10.0.0.2:1030 -> port 7, 0 bytes
+1.008000 udp   10.0.0.2:1031 -> port 7, 7 bytes
+1.009000 drop  UDP from 10.0.0.2: bad checksum
+1.010000 udp   10.0.0.2:1033 -> port 9, 13 bytes
+1.011000 udp   10.0.0.2:1034 -> port 4444, 6 bytes
+1.011000 icmp  send port unreachable to 10.0.0.2
+1.012000 udp   10.0.0.2:1035 -> port 4444, 5 bytes
+1.013000 udp   10.0.0.2:1036 -> port 7, 10 bytes
+1.014000 drop  UDP from 10.0.0.2: bad length
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.001000 IP 10.0.0.1.7 > 10.0.0.2.1024: UDP len 4
+    udp cksum 0x1ce8 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 32 cksum 0x66ca [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#2 1.002000 IP 10.0.0.1.7 > 10.0.0.2.1025: UDP len 3
+    udp cksum 0x1469 [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 31 cksum 0x66ca [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#3 1.003000 IP 10.0.0.1.7 > 10.0.0.2.1026: UDP len 4
+    udp cksum 0x6289 [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 32 cksum 0x66c8 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#4 1.004000 IP 10.0.0.1.7 > 10.0.0.2.1027: UDP len 3
+    udp cksum 0xa789 [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 31 cksum 0x66c8 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#5 1.005000 IP 10.0.0.1.7 > 10.0.0.2.1028: UDP len 1
+    udp cksum 0x67ce [ok]
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 29 cksum 0x66c9 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#6 1.006000 IP 10.0.0.1.7 > 10.0.0.2.1029: UDP len 999
+    udp cksum 0x4eea [ok]
+    ip tos 0x00 ttl 64 id 6 flags [none] off 0 len 1027 cksum 0x62e2 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#7 1.007000 IP 10.0.0.1.7 > 10.0.0.2.1030: UDP len 0
+    udp cksum 0xe7ce [ok]
+    ip tos 0x00 ttl 64 id 7 flags [none] off 0 len 28 cksum 0x66c8 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#8 1.008000 IP 10.0.0.1.7 > 10.0.0.2.1031: UDP len 7
+    udp cksum 0x4584 [ok]
+    ip tos 0x00 ttl 64 id 8 flags [none] off 0 len 35 cksum 0x66c0 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#9 1.011000 IP 10.0.0.1 > 10.0.0.2: ICMP port unreachable [orig UDP 10.0.0.2.1034 > 10.0.0.1.4444]
+    icmp type 3 code 3 cksum 0x4963 [ok]
+    ip tos 0x00 ttl 64 id 9 flags [none] off 0 len 56 cksum 0x66ba [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800

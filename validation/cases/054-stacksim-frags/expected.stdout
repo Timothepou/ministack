@@ -1,0 +1,51 @@
+1.000000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.001000 frag  fragment id=10 off=0 len=16 from 10.0.0.2
+1.002000 frag  reassembled id=10, 52 bytes
+1.002000 udp   10.0.0.2:5000 -> port 7, 24 bytes
+1.003000 frag  fragment id=11 off=24 len=4 from 10.0.0.2
+1.004000 frag  fragment id=11 off=8 len=16 from 10.0.0.2
+1.005000 frag  reassembled id=11, 48 bytes
+1.005000 udp   10.0.0.2:5001 -> port 7, 20 bytes
+1.006000 frag  fragment id=12 off=0 len=16 from 10.0.0.2
+1.007000 frag  fragment id=12 off=8 len=8 from 10.0.0.2
+1.008000 frag  reassembled id=12, 40 bytes
+1.008000 udp   10.0.0.2:5002 -> port 7, 12 bytes
+1.009000 frag  fragment id=13 off=0 len=8 from 10.0.0.2
+1.010000 frag  fragment id=14 off=64 len=6 from 10.0.0.2
+1.011000 drop  fragment id=15: invalid fragment
+1.012000 frag  fragment id=16 off=8 len=8 from 10.0.0.2
+1.013000 drop  fragment id=16: conflicting last fragment
+31.009000 frag  reassembly timeout id=13 from 10.0.0.2
+31.009000 icmp  send time exceeded in reassembly to 10.0.0.2
+31.010000 frag  reassembly timeout id=14 from 10.0.0.2
+--
+host alpha 10.0.0.1/24 02:00:00:00:00:01 mtu 1500
+frames: rx 14 (840 bytes) tx 4 (258 bytes) dropped 2 not-for-us 0 bad-cksum 0
+arp: rx 1 tx 0
+ip: rx 13 fwd 0 frag-out 0 reasm 3 no-route 0 ttl-exceeded 0
+icmp: rx 0 tx 1  udp: rx 3 tx 3  dns: 0 queries
+tcp: in 0 out 0 retrans 0 rst 0 bad-cksum 0 dropped 0
+reasm: completed 3 timeouts 2 evicted 0 overlaps 1 errors 2 pending 0
+arp cache:
+  10.0.0.2        02:00:00:00:00:02 age 59s
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+  default via 10.0.0.254 dev eth0 metric 0
+tcp connections: 0
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.002000 IP 10.0.0.1.7 > 10.0.0.2.5000: UDP len 24
+    udp cksum 0x98d1 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 52 cksum 0x66b6 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#2 1.005000 IP 10.0.0.1.7 > 10.0.0.2.5001: UDP len 20
+    udp cksum 0xec47 [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 48 cksum 0x66b9 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#3 1.008000 IP 10.0.0.1.7 > 10.0.0.2.5002: UDP len 12
+    udp cksum 0x6caf [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 40 cksum 0x66c0 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#4 31.009000 IP 10.0.0.1 > 10.0.0.2: ICMP time exceeded in reassembly [orig UDP 10.0.0.2.5003 > 10.0.0.1.7]
+    icmp type 11 code 1 cksum 0xe13c [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 56 cksum 0x66bf [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800

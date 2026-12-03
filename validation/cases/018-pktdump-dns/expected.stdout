@@ -1,0 +1,55 @@
+# pcap 2.4 link EN10MB snaplen 65535
+#2 1.001000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 26 DNS query 0x0001 rd A? www.test.
+    dns id 0x0001 flags 0x0100 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x85e0 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 54 cksum 0x66b4 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#3 1.002000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 26 DNS query 0x0002 A? WWW.TEST.
+    dns id 0x0002 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0xe75f [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 54 cksum 0x66b3 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#4 1.003000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 27 DNS query 0x0003 ANY? mail.test.
+    dns id 0x0003 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x25ff [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 55 cksum 0x66b1 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#5 1.004000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 27 DNS query 0x0004 MX? mail.test.
+    dns id 0x0004 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x15ff [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 55 cksum 0x66b0 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#6 1.005000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 30 DNS query 0x0005 A? nowhere.test.
+    dns id 0x0005 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0xb012 [ok]
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 58 cksum 0x66ac [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#7 1.006000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 17 DNS query 0x0006 NS? .
+    dns id 0x0006 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0xdcc5 [ok]
+    ip tos 0x00 ttl 64 id 6 flags [none] off 0 len 45 cksum 0x66b8 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#8 1.007000 IP 10.0.0.2.3000 > 10.0.0.1.53: UDP len 24 DNS query 0x0007 TYPE999? x.test.
+    dns id 0x0007 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0xfc6e [ok]
+    ip tos 0x00 ttl 64 id 7 flags [none] off 0 len 52 cksum 0x66b0 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#9 1.008000 IP 10.0.0.2.3001 > 10.0.0.1.53: UDP len 18 DNS [malformed: compression loop]
+    udp cksum 0x1eb2 [ok]
+    ip tos 0x00 ttl 64 id 8 flags [none] off 0 len 46 cksum 0x66b5 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#10 1.009000 IP 10.0.0.2.3002 > 10.0.0.1.53: UDP len 6 DNS [malformed: truncated message]
+    udp cksum 0xded6 [ok]
+    ip tos 0x00 ttl 64 id 9 flags [none] off 0 len 34 cksum 0x66c0 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#11 1.010000 IP 10.0.0.2.3003 > 10.0.0.1.53: UDP len 42 DNS response 0x000a NOERROR A? www.test. 1/0/0 A 10.0.0.80
+    dns id 0x000a flags 0x8180 qd 1 an 1 ns 0 ar 0
+    an www.test. A 10.0.0.80 ttl 60
+    udp cksum 0x3a94 [ok]
+    ip tos 0x00 ttl 64 id 10 flags [none] off 0 len 70 cksum 0x669b [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#12 1.011000 IP 10.0.0.2.3004 > 10.0.0.1.53: UDP len 26 DNS query 0x000b rd A? a. A? b.
+    dns id 0x000b flags 0x0100 qd 2 an 0 ns 0 ar 0
+    udp cksum 0x7945 [ok]
+    ip tos 0x00 ttl 64 id 11 flags [none] off 0 len 54 cksum 0x66aa [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800

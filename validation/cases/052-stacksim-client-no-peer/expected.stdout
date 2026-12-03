@@ -1,0 +1,52 @@
+1.000000 ping  echo request to 10.0.0.2 seq=1
+1.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+1.500000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+2.000000 arp   no reply from 10.0.0.2, dropped 1 packet(s)
+2.000000 ping  echo request to 10.0.0.2 seq=2
+2.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+2.500000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+3.000000 arp   no reply from 10.0.0.2, dropped 1 packet(s)
+3.000000 ping  echo request to 10.0.0.2 seq=3
+3.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+3.500000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+4.000000 arp   no reply from 10.0.0.2, dropped 1 packet(s)
+5.000000 app   connecting to 10.0.0.2:7
+5.000000 tcp   conn 1 10.0.0.1:40000-10.0.0.2:7 iss=5000
+5.000000 tcp   conn 1 CLOSED -> SYN_SENT
+5.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+5.500000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+6.000000 arp   no reply from 10.0.0.2, dropped 1 packet(s)
+6.000000 tcp   conn 1 retransmit #1 (next rto 2000 ms)
+6.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+6.500000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+7.000000 arp   no reply from 10.0.0.2, dropped 1 packet(s)
+8.000000 tcp   conn 1 retransmit #2 (next rto 4000 ms)
+8.000000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+8.500000 arp   send who-has 10.0.0.2 tell 10.0.0.1
+9.000000 arp   no reply from 10.0.0.2, dropped 1 packet(s)
+--
+host client 10.0.0.1/24 02:00:00:00:00:01 mtu 1500
+frames: rx 0 (0 bytes) tx 12 (720 bytes) dropped 0 not-for-us 0 bad-cksum 0
+arp: rx 0 tx 12
+ip: rx 0 fwd 0 frag-out 0 reasm 0 no-route 0 ttl-exceeded 0
+icmp: rx 0 tx 3  udp: rx 0 tx 0  dns: 0 queries
+tcp: in 0 out 3 retrans 2 rst 0 bad-cksum 0 dropped 0
+reasm: completed 0 timeouts 0 evicted 0 overlaps 0 errors 0 pending 0
+ping: 3 sent, 0 received
+arp cache:
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+tcp connections: 1
+  conn 1 10.0.0.1:40000-10.0.0.2:7 SYN_SENT snd_una=0 snd_nxt=1 rcv_nxt=0 wnd=0 sndq=0 rcvq=0 in=0 out=3 rexmit=2
+#1 1.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#2 1.500000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#3 2.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#4 2.500000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#5 3.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#6 3.500000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#7 5.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#8 5.500000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#9 6.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#10 6.500000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#11 8.000000 ARP who-has 10.0.0.2 tell 10.0.0.1
+#12 8.500000 ARP who-has 10.0.0.2 tell 10.0.0.1

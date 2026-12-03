@@ -1,0 +1,3 @@
+11 frames, 703 bytes
+  arp 1 ipv4 10 icmp 1 udp 4 tcp 5 dns 2 frag 0 other 0
+  malformed 0 bad-cksum 0 truncated 0

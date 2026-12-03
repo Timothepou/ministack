@@ -1,0 +1,1 @@
+pktdump -v -p arp,dns "$IN/basic.pcap"

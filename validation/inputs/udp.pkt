@@ -1,0 +1,17 @@
+# Datagrammes UDP vers alpha (écho sur 7, rejet sur 9).
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+udp src=10.0.0.2:1024 dst=10.0.0.1:7 data="even"
+udp src=10.0.0.2:1025 dst=10.0.0.1:7 data="odd"
+udp src=10.0.0.2:1026 dst=10.0.0.1:7 data=hex:414243ff
+udp src=10.0.0.2:1027 dst=10.0.0.1:7 data=hex:4142ff
+udp src=10.0.0.2:1028 dst=10.0.0.1:7 data=hex:80
+udp src=10.0.0.2:1029 dst=10.0.0.1:7 data=fill:999
+udp src=10.0.0.2:1030 dst=10.0.0.1:7 data=""
+udp src=10.0.0.2:1031 dst=10.0.0.1:7 data="nocheck" nocksum
+udp src=10.0.0.2:1032 dst=10.0.0.1:7 data="broken" cksum=0x0001
+udp src=10.0.0.2:1033 dst=10.0.0.1:9 data="into the void"
+udp src=10.0.0.2:1034 dst=10.0.0.1:4444 data="closed"
+udp src=10.0.0.2:1035 dst=10.0.0.255:4444 data="bcast" eth.dst=ff:ff:ff:ff:ff:ff
+udp src=10.0.0.2:1036 dst=10.0.0.255:7 data="bcast echo" eth.dst=ff:ff:ff:ff:ff:ff
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 data=hex:04000007000c0000616263

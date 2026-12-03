@@ -1,0 +1,9 @@
+203.0.113.7/32 via 10.0.0.8 dev eth0 metric 0
+10.0.0.0/24 dev eth0 metric 0
+10.1.2.0/24 via 10.0.0.4 dev eth1 metric 0
+192.168.100.0/22 via 10.0.0.6 dev eth0 metric 0
+10.1.0.0/16 via 10.0.0.3 dev eth0 metric 5
+10.1.0.0/16 via 10.0.0.2 dev eth0 metric 10
+192.168.0.0/16 via 10.0.0.5 dev eth1 metric 20
+172.16.0.0/12 via 10.0.0.7 dev eth0 metric 1
+default via 10.0.0.254 dev eth0 metric 0

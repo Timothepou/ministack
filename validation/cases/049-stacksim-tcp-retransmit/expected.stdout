@@ -1,0 +1,44 @@
+1.000000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.001000 tcp   conn 1 10.0.0.1:7-10.0.0.2:4000 iss=1000
+1.001000 tcp   conn 1 LISTEN -> SYN_RCVD
+1.501000 tcp   conn 1 retransmit #1 (next rto 1000 ms)
+2.000000 tcp   conn 2 10.0.0.1:7-10.0.0.2:4001 iss=65000
+2.000000 tcp   conn 2 LISTEN -> SYN_RCVD
+2.001000 tcp   conn 2 SYN_RCVD -> ESTABLISHED
+2.001000 app   conn 2 established
+2.002000 app   conn 2 echo 20 bytes
+2.501000 tcp   conn 1 retransmit #2 (next rto 2000 ms)
+2.502000 tcp   conn 2 retransmit #1 (next rto 1000 ms)
+3.502000 tcp   conn 2 retransmit #2 (next rto 2000 ms)
+4.501000 tcp   conn 1 retransmit #3 (next rto 4000 ms)
+5.502000 tcp   conn 2 retransmit #3 (next rto 4000 ms)
+8.501000 tcp   conn 1 retransmission timeout
+8.501000 tcp   conn 1 SYN_RCVD -> CLOSED
+8.501000 app   conn 1 timed out
+9.502000 tcp   conn 2 retransmission timeout
+9.502000 tcp   conn 2 ESTABLISHED -> CLOSED
+9.502000 app   conn 2 timed out
+--
+host retx 10.0.0.1/24 02:00:00:00:00:01 mtu 1500
+frames: rx 5 (314 bytes) tx 11 (716 bytes) dropped 0 not-for-us 0 bad-cksum 0
+arp: rx 1 tx 0
+ip: rx 4 fwd 0 frag-out 0 reasm 0 no-route 0 ttl-exceeded 0
+icmp: rx 0 tx 0  udp: rx 0 tx 0  dns: 0 queries
+tcp: in 4 out 11 retrans 6 rst 2 bad-cksum 0 dropped 0
+reasm: completed 0 timeouts 0 evicted 0 overlaps 0 errors 0 pending 0
+arp cache:
+  10.0.0.2        02:00:00:00:00:02 age 29s
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+tcp connections: 0
+#1 1.001000 IP 10.0.0.1.7 > 10.0.0.2.4000: TCP [S.] seq 1000 ack 2 win 8192 <mss 1460> len 0
+#2 1.501000 IP 10.0.0.1.7 > 10.0.0.2.4000: TCP [S.] seq 1000 ack 2 win 8192 <mss 1460> len 0
+#3 2.000000 IP 10.0.0.1.7 > 10.0.0.2.4001: TCP [S.] seq 65000 ack 101 win 8192 <mss 1460> len 0
+#4 2.002000 IP 10.0.0.1.7 > 10.0.0.2.4001: TCP [P.] seq 65001 ack 121 win 8192 len 20
+#5 2.501000 IP 10.0.0.1.7 > 10.0.0.2.4000: TCP [S.] seq 1000 ack 2 win 8192 <mss 1460> len 0
+#6 2.502000 IP 10.0.0.1.7 > 10.0.0.2.4001: TCP [P.] seq 65001 ack 121 win 8192 len 20
+#7 3.502000 IP 10.0.0.1.7 > 10.0.0.2.4001: TCP [P.] seq 65001 ack 121 win 8192 len 20
+#8 4.501000 IP 10.0.0.1.7 > 10.0.0.2.4000: TCP [S.] seq 1000 ack 2 win 8192 <mss 1460> len 0
+#9 5.502000 IP 10.0.0.1.7 > 10.0.0.2.4001: TCP [P.] seq 65001 ack 121 win 8192 len 20
+#10 8.501000 IP 10.0.0.1.7 > 10.0.0.2.4000: TCP [R.] seq 1001 ack 2 win 8192 len 0
+#11 9.502000 IP 10.0.0.1.7 > 10.0.0.2.4001: TCP [R.] seq 65021 ack 121 win 8192 len 0

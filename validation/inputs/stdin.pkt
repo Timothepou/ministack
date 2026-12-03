@@ -1,0 +1,6 @@
+step 0.5
+at 10
+arp request spa=192.168.0.2 tpa=192.168.0.1 sha=aa:bb:cc:dd:ee:ff
+set eth.src=aa:bb:cc:dd:ee:ff ttl=128 id=4000
+icmp echo src=192.168.0.2 dst=192.168.0.1 id=1 seq=1 data="windows-like"
+icmp echo src=192.168.0.2 dst=192.168.0.1 id=1 seq=2 data="windows-like"

@@ -1,0 +1,1 @@
+pktdump: $IN/truncated.pcap: truncated packet record after 10 packet(s)

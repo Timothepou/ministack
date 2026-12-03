@@ -1,0 +1,1 @@
+stacksim -c "$IN/alpha.conf" -w "$OUT/out.pcap" "$IN/icmp.pcap" && pktdump -v "$OUT/out.pcap"

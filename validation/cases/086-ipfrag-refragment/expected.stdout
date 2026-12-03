@@ -1,0 +1,60 @@
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 1428 -> 3 fragments
+#3 10.0.0.2 > 10.0.0.1 id 2 len 3028 -> 6 fragments
+#4 10.0.0.2 > 10.0.0.1 id 3 len 1028 -> error: fragmentation needed and DF set
+#5 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#6 10.0.0.2 > 10.0.0.1 id 5 len 732 -> 2 fragments
+in 6 out 13
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 572 -> 4 fragments
+#3 10.0.0.2 > 10.0.0.1 id 1 len 572 -> 4 fragments
+#4 10.0.0.2 > 10.0.0.1 id 1 len 324 -> 2 fragments
+#5 10.0.0.2 > 10.0.0.1 id 2 len 572 -> 4 fragments
+#6 10.0.0.2 > 10.0.0.1 id 2 len 572 -> 4 fragments
+#7 10.0.0.2 > 10.0.0.1 id 2 len 572 -> 4 fragments
+#8 10.0.0.2 > 10.0.0.1 id 2 len 572 -> 4 fragments
+#9 10.0.0.2 > 10.0.0.1 id 2 len 572 -> 4 fragments
+#10 10.0.0.2 > 10.0.0.1 id 2 len 268 -> 2 fragments
+#11 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#12 10.0.0.2 > 10.0.0.1 id 5 len 576 -> 4 fragments
+#13 10.0.0.2 > 10.0.0.1 id 5 len 180 -> unchanged
+in 13 out 39
+#1 1.000000 ARP who-has 10.0.0.1 tell 10.0.0.2
+#2 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 0 len 176 + proto UDP
+#3 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 176 len 176 + proto UDP
+#4 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 352 len 176 + proto UDP
+#5 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 528 len 24 + proto UDP
+#6 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 552 len 176 + proto UDP
+#7 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 728 len 176 + proto UDP
+#8 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 904 len 176 + proto UDP
+#9 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 1080 len 24 + proto UDP
+#10 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 1104 len 176 + proto UDP
+#11 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 1280 len 128 proto UDP
+#12 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 0 len 176 + proto ICMP
+#13 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 176 len 176 + proto ICMP
+#14 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 352 len 176 + proto ICMP
+#15 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 528 len 24 + proto ICMP
+#16 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 552 len 176 + proto ICMP
+#17 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 728 len 176 + proto ICMP
+#18 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 904 len 176 + proto ICMP
+#19 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1080 len 24 + proto ICMP
+#20 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1104 len 176 + proto ICMP
+#21 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1280 len 176 + proto ICMP
+#22 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1456 len 176 + proto ICMP
+#23 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1632 len 24 + proto ICMP
+#24 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1656 len 176 + proto ICMP
+#25 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1832 len 176 + proto ICMP
+#26 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2008 len 176 + proto ICMP
+#27 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2184 len 24 + proto ICMP
+#28 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2208 len 176 + proto ICMP
+#29 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2384 len 176 + proto ICMP
+#30 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2560 len 176 + proto ICMP
+#31 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2736 len 24 + proto ICMP
+#32 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2760 len 176 + proto ICMP
+#33 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2936 len 72 proto ICMP
+#34 1.004000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 5
+#35 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 0 len 168 + proto UDP
+#36 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 168 len 176 + proto UDP
+#37 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 344 len 176 + proto UDP
+#38 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 520 len 24 + proto UDP
+#39 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 544 len 156 proto UDP

@@ -1,0 +1,1 @@
+for f in arp icmp udp dns tcp_misc client forward frags malformed; do pktgen -H "$IN/$f.pkt" | tail -n 3; done

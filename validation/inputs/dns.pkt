@@ -1,0 +1,18 @@
+# Requêtes DNS vers alpha (zone : www.test, mail.test, www.test en double).
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=1 name=www.test type=A rd
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=2 name=WWW.TEST. type=A
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=3 name=mail.test type=ANY
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=4 name=mail.test type=MX
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=5 name=nowhere.test type=A
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=6 name=. type=NS
+dns query src=10.0.0.2:3000 dst=10.0.0.1:53 qid=7 name=x.test type=999
+# compression en boucle
+udp src=10.0.0.2:3001 dst=10.0.0.1:53 data=hex:000801000001000000000000c00c00010001
+# message tronqué
+udp src=10.0.0.2:3002 dst=10.0.0.1:53 data=hex:000901000001
+# une réponse envoyée au serveur est ignorée
+udp src=10.0.0.2:3003 dst=10.0.0.1:53 data=hex:000a81800001000100000000.0377777704746573740000010001.c00c000100010000003c00040a000050
+# deux questions : FORMERR
+udp src=10.0.0.2:3004 dst=10.0.0.1:53 data=hex:000b0100000200000000000001610000010001016200000100.01

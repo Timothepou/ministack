@@ -1,0 +1,1 @@
+pktdump -z "$IN/basic.pcap"; pktdump -c; pktdump -p bogus "$IN/basic.pcap"; pktdump

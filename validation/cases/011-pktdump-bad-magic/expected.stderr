@@ -1,0 +1,1 @@
+pktdump: $IN/badmagic.pcap: bad magic number

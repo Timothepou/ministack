@@ -1,0 +1,13 @@
+# Messages ICMP vers alpha.
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=1 seq=1
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=1 seq=2 data=fill:56
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=1 seq=3 data=fill:1400
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=1 seq=4 data="bad" cksum=0xdead
+icmp echo src=10.0.0.2 dst=10.0.0.255 id=1 seq=5 eth.dst=ff:ff:ff:ff:ff:ff
+icmp echo src=10.0.0.2 dst=10.0.0.77 id=1 seq=6
+icmp type src=10.0.0.2 dst=10.0.0.1 t=13 data=zero:12
+icmp unreach src=10.0.0.2 dst=10.0.0.1 code=3 data=hex:4500001c00010000401166c80a0000010a000002.0007138900080000
+icmp timex src=10.0.0.2 dst=10.0.0.1 data=hex:4500001c00010000011166c80a0000010a000002
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=0xffff seq=65535 ttl=1 tos=0x10 data="edge"

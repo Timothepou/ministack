@@ -1,0 +1,14 @@
+# Trafic de base vers l'hôte alpha (10.0.0.1, 02:00:00:00:00:01) depuis 10.0.0.2.
+at 1.0
+arp request sha=02:00:00:00:00:02 spa=10.0.0.2 tpa=10.0.0.1
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=7 seq=1 data="hello ping"
+udp src=10.0.0.2:5000 dst=10.0.0.1:7 data="echo me"
+udp src=10.0.0.2:5001 dst=10.0.0.1:9999 data="nobody"
+dns query src=10.0.0.2:5353 dst=10.0.0.1:53 qid=0x1234 name=www.test type=A rd
+dns query src=10.0.0.2:5353 dst=10.0.0.1:53 qid=0x1235 name=nope.test type=A
+at 2.0
+tcp src=10.0.0.2:40000 dst=10.0.0.1:80 flags=S seq=100 win=29200 mss=1460 ws=7 sackok ts=12345,0
+tcp src=10.0.0.2:40000 dst=10.0.0.1:80 flags=A seq=101 ack=1001 win=229
+tcp src=10.0.0.2:40000 dst=10.0.0.1:80 flags=PA seq=101 ack=1001 win=229 data="GET / HTTP/1.0\r\n\r\n"
+tcp src=10.0.0.2:40000 dst=10.0.0.1:80 flags=FA seq=119 ack=1019 win=229
+tcp src=10.0.0.2:40000 dst=10.0.0.1:80 flags=A seq=120 ack=1020 win=229

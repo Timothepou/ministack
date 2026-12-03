@@ -1,0 +1,5 @@
+usage: stacksim -c CONFIG [-w OUT.pcap] [-t END] [-l LEVEL] [-s] [-q] [INPUT.pcap]
+stacksim: bad time '1.x'
+stacksim: bad log level 'loud'
+stacksim: option -c requires an argument
+usage: stacksim -c CONFIG [-w OUT.pcap] [-t END] [-l LEVEL] [-s] [-q] [INPUT.pcap]

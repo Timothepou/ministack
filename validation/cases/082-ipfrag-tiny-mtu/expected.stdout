@@ -1,0 +1,14 @@
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 1428 -> 30 fragments
+#3 10.0.0.2 > 10.0.0.1 id 2 len 3028 -> 63 fragments
+#4 10.0.0.2 > 10.0.0.1 id 3 len 1028 -> error: fragmentation needed and DF set
+#5 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#6 10.0.0.2 > 10.0.0.1 id 5 len 732 -> 18 fragments
+in 6 out 113
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 1428 -> 88 fragments
+#3 10.0.0.2 > 10.0.0.1 id 2 len 3028 -> 188 fragments
+#4 10.0.0.2 > 10.0.0.1 id 3 len 1028 -> error: fragmentation needed and DF set
+#5 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#6 10.0.0.2 > 10.0.0.1 id 5 len 732 -> 45 fragments
+in 6 out 323

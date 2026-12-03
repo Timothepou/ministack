@@ -1,0 +1,48 @@
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 1428 -> 3 fragments
+#3 10.0.0.2 > 10.0.0.1 id 2 len 3028 -> 6 fragments
+#4 10.0.0.2 > 10.0.0.1 id 3 len 1028 -> error: fragmentation needed and DF set
+#5 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#6 10.0.0.2 > 10.0.0.1 id 5 len 732 -> 2 fragments
+in 6 out 13
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 ARP who-has 10.0.0.1 tell 10.0.0.2
+    arp op 1 sha 02:00:00:00:00:02 spa 10.0.0.2 tha 00:00:00:00:00:00 tpa 10.0.0.1
+    eth 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff type 0x0806
+#2 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 0 len 552 + proto UDP
+    ip tos 0x00 ttl 64 id 1 flags [M] off 0 len 572 cksum 0x44ae [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#3 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 552 len 552 + proto UDP
+    ip tos 0x00 ttl 64 id 1 flags [M] off 552 len 572 cksum 0x4469 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#4 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 1104 len 304 proto UDP
+    ip tos 0x00 ttl 64 id 1 flags [none] off 1104 len 324 cksum 0x651c [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#5 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 0 len 552 + proto ICMP
+    ip tos 0x00 ttl 64 id 2 flags [M] off 0 len 572 cksum 0x44bd [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#6 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 552 len 552 + proto ICMP
+    ip tos 0x00 ttl 64 id 2 flags [M] off 552 len 572 cksum 0x4478 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#7 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1104 len 552 + proto ICMP
+    ip tos 0x00 ttl 64 id 2 flags [M] off 1104 len 572 cksum 0x4433 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#8 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1656 len 552 + proto ICMP
+    ip tos 0x00 ttl 64 id 2 flags [M] off 1656 len 572 cksum 0x43ee [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#9 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2208 len 552 + proto ICMP
+    ip tos 0x00 ttl 64 id 2 flags [M] off 2208 len 572 cksum 0x43a9 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#10 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2760 len 248 proto ICMP
+    ip tos 0x00 ttl 64 id 2 flags [none] off 2760 len 268 cksum 0x6494 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#11 1.004000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 5
+    udp cksum 0xa708 [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 33 cksum 0x66c6 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#12 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 0 len 544 + proto UDP
+    ip tos 0x00 ttl 64 id 5 flags [M] off 0 len 576 cksum 0xa3a0 [ok] opts [malformed]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800 vlan 12 pcp 0
+#13 1.005000 IP 10.0.0.2 > 10.0.0.1: frag id 5 off 544 len 156 proto UDP
+    ip tos 0x00 ttl 64 id 5 flags [none] off 544 len 180 cksum 0xd0e9 [ok] opts RA
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800 vlan 12 pcp 0

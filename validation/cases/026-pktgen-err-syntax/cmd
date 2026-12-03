@@ -1,0 +1,1 @@
+pktgen -o "$OUT/x.pcap" "$IN/err_syntax.pkt"; echo "status $?"; pktdump "$OUT/x.pcap"

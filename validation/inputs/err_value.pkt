@@ -1,0 +1,2 @@
+# valeurs hors limites
+tcp src=10.0.0.2:1 dst=10.0.0.1:2 flags=S seq=4294967296

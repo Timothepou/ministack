@@ -1,0 +1,6 @@
+pktgen: 6 frame(s) written
+#1 1.001000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 1400
+#2 1.002000 IP 10.0.0.2 > 10.0.0.1: ICMP echo request id 9 seq 1 len 3000
+#3 1.003000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 1000
+#4 1.004000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 5
+#5 1.005000 IP 10.0.0.2 > 10.0.0.1: UDP [malformed: bad length]

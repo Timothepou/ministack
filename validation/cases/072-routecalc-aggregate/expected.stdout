@@ -1,0 +1,10 @@
+aggregated 4 route(s)
+10.0.4.0/24 via 192.168.0.1 dev eth0 metric 0
+10.0.5.0/24 via 192.168.0.2 dev eth0 metric 0
+172.16.0.0/24 via 192.168.0.1 dev eth0 metric 3
+172.16.1.0/24 via 192.168.0.1 dev eth0 metric 4
+10.0.6.0/23 via 192.168.0.1 dev eth0 metric 0
+10.0.0.0/22 via 192.168.0.1 dev eth0 metric 0
+default via 192.168.0.254 dev eth0 metric 0
+10.0.5.1 via 192.168.0.2 dev eth0 (route 10.0.5.0/24 metric 0)
+10.0.6.1 via 192.168.0.1 dev eth0 (route 10.0.6.0/23 metric 0)

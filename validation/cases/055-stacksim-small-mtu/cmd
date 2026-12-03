@@ -1,0 +1,1 @@
+stacksim -c "$IN/smallmtu.conf" -w "$OUT/out.pcap" -t 20 -s "$IN/big.pcap" && pktdump "$OUT/out.pcap"

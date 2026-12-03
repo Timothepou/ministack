@@ -1,0 +1,35 @@
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 1428 -> 6 fragments
+#3 10.0.0.2 > 10.0.0.1 id 2 len 3028 -> 11 fragments
+#4 10.0.0.2 > 10.0.0.1 id 3 len 1028 -> error: fragmentation needed and DF set
+#5 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#6 10.0.0.2 > 10.0.0.1 id 5 len 732 -> 3 fragments
+in 6 out 22
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 off 0 len 280 + -> pending
+#3 10.0.0.2 > 10.0.0.1 id 1 off 280 len 280 + -> pending
+#4 10.0.0.2 > 10.0.0.1 id 1 off 560 len 280 + -> pending
+#5 10.0.0.2 > 10.0.0.1 id 1 off 840 len 280 + -> pending
+#6 10.0.0.2 > 10.0.0.1 id 1 off 1120 len 280 + -> pending
+#7 10.0.0.2 > 10.0.0.1 id 1 off 1400 len 8 -> complete, 1428 bytes
+#8 10.0.0.2 > 10.0.0.1 id 2 off 0 len 280 + -> pending
+#9 10.0.0.2 > 10.0.0.1 id 2 off 280 len 280 + -> pending
+#10 10.0.0.2 > 10.0.0.1 id 2 off 560 len 280 + -> pending
+#11 10.0.0.2 > 10.0.0.1 id 2 off 840 len 280 + -> pending
+#12 10.0.0.2 > 10.0.0.1 id 2 off 1120 len 280 + -> pending
+#13 10.0.0.2 > 10.0.0.1 id 2 off 1400 len 280 + -> pending
+#14 10.0.0.2 > 10.0.0.1 id 2 off 1680 len 280 + -> pending
+#15 10.0.0.2 > 10.0.0.1 id 2 off 1960 len 280 + -> pending
+#16 10.0.0.2 > 10.0.0.1 id 2 off 2240 len 280 + -> pending
+#17 10.0.0.2 > 10.0.0.1 id 2 off 2520 len 280 + -> pending
+#18 10.0.0.2 > 10.0.0.1 id 2 off 2800 len 208 -> complete, 3028 bytes
+#19 10.0.0.2 > 10.0.0.1 id 4 not a fragment, passed
+#20 10.0.0.2 > 10.0.0.1 id 5 off 0 len 264 + -> pending
+#21 10.0.0.2 > 10.0.0.1 id 5 off 264 len 272 + -> pending
+#22 10.0.0.2 > 10.0.0.1 id 5 off 536 len 164 -> complete, 732 bytes
+in 22 out 5 completed 3 timeouts 0 overlaps 0 errors 0 evicted 0 pending 0
+#1 1.000000 ARP who-has 10.0.0.1 tell 10.0.0.2
+#2 1.001000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 1400
+#3 1.002000 IP 10.0.0.2 > 10.0.0.1: ICMP echo request id 9 seq 1 len 3000
+#4 1.004000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 5
+#5 1.005000 IP 10.0.0.2 > 10.0.0.1: UDP [malformed: bad length]

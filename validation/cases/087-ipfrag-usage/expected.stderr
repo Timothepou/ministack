@@ -1,0 +1,6 @@
+usage: ipfrag -m MTU [-o OUT.pcap] INPUT.pcap
+       ipfrag -r [-t TIMEOUT] [-o OUT.pcap] INPUT.pcap
+usage: ipfrag -m MTU [-o OUT.pcap] INPUT.pcap
+       ipfrag -r [-t TIMEOUT] [-o OUT.pcap] INPUT.pcap
+ipfrag: bad MTU '0'
+ipfrag: $IN/badmagic.pcap: bad magic number

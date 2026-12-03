@@ -1,0 +1,2 @@
+routecalc: $IN/bad.routes: line 3: bad gateway '10.0.0.300'
+routecalc: cannot open '$IN/nope.routes'

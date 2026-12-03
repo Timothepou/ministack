@@ -1,0 +1,10 @@
+#1 10.0.0.2 > 10.0.0.1 id 1 off 0 len 8 + -> pending
+#2 10.0.0.2 > 10.0.0.1 id 2 off 8 len 8 -> pending
+#3 10.0.0.2 > 10.0.0.1 id 1 off 8 len 8 -> complete, 36 bytes
+timeout id 2 10.0.0.2 > 10.0.0.1 (first fragment missing)
+#4 10.0.0.2 > 10.0.0.1 id 2 off 0 len 8 + -> pending
+#5 10.0.0.2 > 10.0.0.1 id 3 off 0 len 8 + -> pending
+timeout id 2 10.0.0.2 > 10.0.0.1
+timeout id 3 10.0.0.2 > 10.0.0.1
+#6 10.0.0.2 > 10.0.0.1 id 4 not a fragment, passed
+in 6 out 2 completed 1 timeouts 3 overlaps 0 errors 0 evicted 0 pending 0

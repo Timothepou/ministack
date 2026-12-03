@@ -1,0 +1,32 @@
+# Cas TCP particuliers vers alpha (écoute sur 7 et 80).
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+# port fermé : SYN puis ACK puis RST
+tcp src=10.0.0.2:2000 dst=10.0.0.1:23 flags=S seq=10
+tcp src=10.0.0.2:2000 dst=10.0.0.1:23 flags=A seq=10 ack=99
+tcp src=10.0.0.2:2000 dst=10.0.0.1:23 flags=R seq=10
+tcp src=10.0.0.2:2000 dst=10.0.0.1:23 flags=FPA seq=10 ack=5 data="xyz"
+# RST et ACK sur un port en écoute
+tcp src=10.0.0.2:2001 dst=10.0.0.1:80 flags=R seq=1
+tcp src=10.0.0.2:2001 dst=10.0.0.1:80 flags=A seq=1 ack=1
+# somme de contrôle fausse
+tcp src=10.0.0.2:2002 dst=10.0.0.1:80 flags=S seq=1 cksum=0x0bad
+# ouverture puis RST du pair
+tcp src=10.0.0.2:2003 dst=10.0.0.1:80 flags=S seq=500
+tcp src=10.0.0.2:2003 dst=10.0.0.1:80 flags=R seq=501
+# ouverture, ACK invalide en SYN_RCVD
+tcp src=10.0.0.2:2004 dst=10.0.0.1:80 flags=S seq=700 ttl=63
+tcp src=10.0.0.2:2004 dst=10.0.0.1:80 flags=A seq=701 ack=12345
+# connexion établie puis SYN dans la fenêtre
+tcp src=10.0.0.2:2005 dst=10.0.0.1:80 flags=S seq=900
+tcp src=10.0.0.2:2005 dst=10.0.0.1:80 flags=A seq=901 ack=129001
+tcp src=10.0.0.2:2005 dst=10.0.0.1:80 flags=S seq=905
+# connexion établie, segment hors fenêtre puis ACK de données jamais envoyées
+tcp src=10.0.0.2:2006 dst=10.0.0.1:80 flags=S seq=3000
+tcp src=10.0.0.2:2006 dst=10.0.0.1:80 flags=A seq=3001 ack=193001
+tcp src=10.0.0.2:2006 dst=10.0.0.1:80 flags=PA seq=90000 ack=193001 data="far away"
+tcp src=10.0.0.2:2006 dst=10.0.0.1:80 flags=A seq=3001 ack=200000
+tcp src=10.0.0.2:2006 dst=10.0.0.1:80 flags=P seq=3001 ack=193001 data="no ack flag"
+tcp src=10.0.0.2:2006 dst=10.0.0.1:80 flags=R seq=3001
+# en-tête TCP tronqué
+ip src=10.0.0.2 dst=10.0.0.1 proto=6 data=hex:07d000500000

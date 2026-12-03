@@ -1,0 +1,3 @@
+usage: routecalc -r ROUTES [-d] [-a] [ADDRESS...]
+routecalc: option -r requires an argument
+usage: routecalc -r ROUTES [-d] [-a] [ADDRESS...]

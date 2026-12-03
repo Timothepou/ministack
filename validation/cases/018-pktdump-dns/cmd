@@ -1,0 +1,1 @@
+pktdump -v -p dns "$IN/dns.pcap"

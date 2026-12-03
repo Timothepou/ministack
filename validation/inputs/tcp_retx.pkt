@@ -1,0 +1,8 @@
+# Le client envoie un SYN puis se tait ; un second client envoie des données puis se tait.
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+tcp src=10.0.0.2:4000 dst=10.0.0.1:7 flags=S seq=1
+at 2.0
+tcp src=10.0.0.2:4001 dst=10.0.0.1:7 flags=S seq=100 mss=536
+tcp src=10.0.0.2:4001 dst=10.0.0.1:7 flags=A seq=101 ack=65001 win=1000
+tcp src=10.0.0.2:4001 dst=10.0.0.1:7 flags=PA seq=101 ack=65001 win=1000 data="retransmit me please"

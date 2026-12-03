@@ -1,0 +1,75 @@
+1.000000 arp   recv who-has 10.0.0.1 tell 10.0.0.2
+1.000000 arp   send 10.0.0.1 is-at 02:00:00:00:00:01
+1.001000 icmp  echo request from 10.0.0.2 id=7 seq=1
+1.002000 udp   10.0.0.2:5000 -> port 7, 7 bytes
+1.003000 udp   10.0.0.2:5001 -> port 9999, 6 bytes
+1.003000 icmp  send port unreachable to 10.0.0.2
+1.004000 udp   10.0.0.2:5353 -> port 53, 26 bytes
+1.004000 dns   query 0x1234 rd A? www.test. from 10.0.0.2 -> NOERROR, 2 answer(s)
+1.005000 udp   10.0.0.2:5353 -> port 53, 27 bytes
+1.005000 dns   query 0x1235 A? nope.test. from 10.0.0.2 -> NXDOMAIN, 0 answer(s)
+2.000000 tcp   conn 1 10.0.0.1:80-10.0.0.2:40000 iss=1000
+2.000000 tcp   conn 1 LISTEN -> SYN_RCVD
+2.001000 tcp   conn 1 SYN_RCVD -> ESTABLISHED
+2.001000 app   conn 1 established
+2.002000 app   conn 1 echo 18 bytes
+2.003000 tcp   conn 1 ESTABLISHED -> CLOSE_WAIT
+2.003000 app   conn 1 peer closed
+2.003000 tcp   conn 1 CLOSE_WAIT -> LAST_ACK
+2.004000 tcp   conn 1 LAST_ACK -> CLOSED
+2.004000 app   conn 1 closed
+--
+host alpha 10.0.0.1/24 02:00:00:00:00:01 mtu 1500
+frames: rx 11 (703 bytes) tx 9 (611 bytes) dropped 0 not-for-us 0 bad-cksum 0
+arp: rx 1 tx 1
+ip: rx 10 fwd 0 frag-out 0 reasm 0 no-route 0 ttl-exceeded 0
+icmp: rx 1 tx 2  udp: rx 4 tx 3  dns: 2 queries
+tcp: in 5 out 3 retrans 0 rst 0 bad-cksum 0 dropped 0
+reasm: completed 0 timeouts 0 evicted 0 overlaps 0 errors 0 pending 0
+arp cache:
+  10.0.0.2        02:00:00:00:00:02 age 1s
+routes:
+  10.0.0.0/24 dev eth0 metric 0
+  default via 10.0.0.254 dev eth0 metric 0
+tcp connections: 0
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 ARP 10.0.0.1 is-at 02:00:00:00:00:01
+    arp op 2 sha 02:00:00:00:00:01 spa 10.0.0.1 tha 02:00:00:00:00:02 tpa 10.0.0.2
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0806
+#2 1.001000 IP 10.0.0.1 > 10.0.0.2: ICMP echo reply id 7 seq 1 len 10
+    icmp type 0 code 0 cksum 0xdd34 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 38 cksum 0x66d4 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#3 1.002000 IP 10.0.0.1.7 > 10.0.0.2.5000: UDP len 7
+    udp cksum 0x84fe [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 35 cksum 0x66c6 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#4 1.003000 IP 10.0.0.1 > 10.0.0.2: ICMP port unreachable [orig UDP 10.0.0.2.5001 > 10.0.0.1.9999]
+    icmp type 3 code 3 cksum 0x4677 [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 56 cksum 0x66c0 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#5 1.004000 IP 10.0.0.1.53 > 10.0.0.2.5353: UDP len 58 DNS response 0x1234 NOERROR aa A? www.test. 2/0/0 A 10.0.0.80 A 10.0.0.81
+    dns id 0x1234 flags 0x8500 qd 1 an 2 ns 0 ar 0
+    an www.test. A 10.0.0.80 ttl 600
+    an www.test. A 10.0.0.81 ttl 600
+    udp cksum 0x4cc3 [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 86 cksum 0x6691 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#6 1.005000 IP 10.0.0.1.53 > 10.0.0.2.5353: UDP len 27 DNS response 0x1235 NXDOMAIN aa A? nope.test. 0/0/0
+    dns id 0x1235 flags 0x8403 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x7d91 [ok]
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 55 cksum 0x66af [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#7 2.000000 IP 10.0.0.1.80 > 10.0.0.2.40000: TCP [S.] seq 1000 ack 101 win 8192 <mss 1460> len 0
+    tcp hlen 24 cksum 0xc336 [ok] urg 0
+    ip tos 0x00 ttl 64 id 6 flags [D] off 0 len 44 cksum 0x26c4 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#8 2.002000 IP 10.0.0.1.80 > 10.0.0.2.40000: TCP [P.] seq 1001 ack 119 win 8192 len 18
+    tcp hlen 20 cksum 0xfc27 [ok] urg 0
+    data "GET / HTTP/1.0\r\n\r\n"
+    ip tos 0x00 ttl 64 id 7 flags [D] off 0 len 58 cksum 0x26b5 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#9 2.003000 IP 10.0.0.1.80 > 10.0.0.2.40000: TCP [F.] seq 1019 ack 120 win 8192 len 0
+    tcp hlen 20 cksum 0xdacd [ok] urg 0
+    ip tos 0x00 ttl 64 id 8 flags [D] off 0 len 40 cksum 0x26c6 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800

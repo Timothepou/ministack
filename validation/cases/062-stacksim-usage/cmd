@@ -1,0 +1,1 @@
+stacksim "$IN/basic.pcap"; stacksim -c "$IN/alpha.conf" -t 1.x; stacksim -l loud -c "$IN/alpha.conf"; stacksim -c

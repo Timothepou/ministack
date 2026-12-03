@@ -1,0 +1,13 @@
+# fragments espacés dans le temps : expiration à 0,5 s
+at 1.0
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=1 mf data=fill:8
+at 1.2
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=2 off=8 data=fill:8
+at 1.4
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=1 off=8 data=fill:8
+at 1.8
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=2 mf data=fill:8
+at 1.81
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=3 mf data=fill:8
+at 5
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 id=4 data=fill:8

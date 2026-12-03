@@ -1,0 +1,1 @@
+stacksim -c "$IN/bigwin.conf" -w "$OUT/out.pcap" "$IN/tcp_bigwin.pcap" && pktdump "$OUT/out.pcap"

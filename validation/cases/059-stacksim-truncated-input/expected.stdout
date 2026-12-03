@@ -1,0 +1,26 @@
+1.000000 arp   recv who-has 10.0.0.1 tell 10.0.0.2
+1.000000 arp   send 10.0.0.1 is-at 02:00:00:00:00:01
+1.001000 icmp  echo request from 10.0.0.2 id=7 seq=1
+1.002000 udp   10.0.0.2:5000 -> port 7, 7 bytes
+1.003000 udp   10.0.0.2:5001 -> port 9999, 6 bytes
+1.003000 icmp  send port unreachable to 10.0.0.2
+1.004000 udp   10.0.0.2:5353 -> port 53, 26 bytes
+1.004000 dns   query 0x1234 rd A? www.test. from 10.0.0.2 -> NOERROR, 2 answer(s)
+1.005000 udp   10.0.0.2:5353 -> port 53, 27 bytes
+1.005000 dns   query 0x1235 A? nope.test. from 10.0.0.2 -> NXDOMAIN, 0 answer(s)
+2.000000 tcp   conn 1 10.0.0.1:80-10.0.0.2:40000 iss=1000
+2.000000 tcp   conn 1 LISTEN -> SYN_RCVD
+2.001000 tcp   conn 1 SYN_RCVD -> ESTABLISHED
+2.001000 app   conn 1 established
+2.002000 app   conn 1 echo 18 bytes
+2.003000 tcp   conn 1 ESTABLISHED -> CLOSE_WAIT
+2.003000 app   conn 1 peer closed
+2.003000 tcp   conn 1 CLOSE_WAIT -> LAST_ACK
+status 3
+1.000000 arp   recv who-has 10.0.0.1 tell 10.0.0.2
+1.000000 arp   send 10.0.0.1 is-at 02:00:00:00:00:01
+1.001000 drop  frame 2 truncated by capture
+1.002000 drop  frame 3 truncated by capture
+1.003000 drop  frame 4 truncated by capture
+1.004000 udp   10.0.0.2:1000 -> port 7, 5 bytes
+1.005000 drop  frame 6 truncated by capture

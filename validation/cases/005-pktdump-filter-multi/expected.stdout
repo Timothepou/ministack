@@ -1,0 +1,14 @@
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 ARP who-has 10.0.0.1 tell 10.0.0.2
+    arp op 1 sha 02:00:00:00:00:02 spa 10.0.0.2 tha 00:00:00:00:00:00 tpa 10.0.0.1
+    eth 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff type 0x0806
+#5 1.004000 IP 10.0.0.2.5353 > 10.0.0.1.53: UDP len 26 DNS query 0x1234 rd A? www.test.
+    dns id 0x1234 flags 0x0100 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x6a7c [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 54 cksum 0x66b1 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#6 1.005000 IP 10.0.0.2.5353 > 10.0.0.1.53: UDP len 27 DNS query 0x1235 A? nope.test.
+    dns id 0x1235 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x0195 [ok]
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 55 cksum 0x66af [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800

@@ -1,0 +1,7 @@
+# Ouverture vers un hôte dont le tampon de réception dépasse 65535 octets.
+at 1.0
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+tcp src=10.0.0.2:5000 dst=10.0.0.1:7 flags=S seq=1 mss=1460
+tcp src=10.0.0.2:5000 dst=10.0.0.1:7 flags=A seq=2 ack=1001
+tcp src=10.0.0.2:5001 dst=10.0.0.1:7 flags=S seq=1 mss=1460 ws=2
+tcp src=10.0.0.2:5001 dst=10.0.0.1:7 flags=A seq=2 ack=65001

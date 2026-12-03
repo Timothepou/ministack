@@ -1,0 +1,4 @@
+# pcap 2.4 link EN10MB snaplen 65535 nsec
+#1 7.123456 ARP who-has 10.0.0.1 tell 10.0.0.2
+    arp op 1 sha 02:00:00:00:00:02 spa 10.0.0.2 tha 00:00:00:00:00:00 tpa 10.0.0.1
+    eth 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff type 0x0806

@@ -1,0 +1,1 @@
+ipfrag "$IN/big.pcap"; ipfrag -r -m 100 "$IN/big.pcap"; ipfrag -m 0 "$IN/big.pcap"; ipfrag -m 100 "$IN/badmagic.pcap"

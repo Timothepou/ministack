@@ -1,0 +1,2 @@
+stacksim: $IN/badmagic.pcap: bad magic number
+stacksim: $IN/raw.pcap: unsupported link type 101

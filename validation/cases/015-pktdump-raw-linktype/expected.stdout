@@ -1,0 +1,34 @@
+# pcap 2.4 link RAW snaplen 65535
+#1 1.001000 IP 10.0.0.2 > 10.0.0.1: ICMP echo request id 7 seq 1 len 10
+    icmp type 8 code 0 cksum 0xd534 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 38 cksum 0x66d4 [ok]
+#2 1.002000 IP 10.0.0.2.5000 > 10.0.0.1.7: UDP len 7
+    udp cksum 0x84fe [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 35 cksum 0x66c6 [ok]
+#3 1.003000 IP 10.0.0.2.5001 > 10.0.0.1.9999: UDP len 6
+    udp cksum 0x7bdf [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 34 cksum 0x66c6 [ok]
+#4 1.004000 IP 10.0.0.2.5353 > 10.0.0.1.53: UDP len 26 DNS query 0x1234 rd A? www.test.
+    dns id 0x1234 flags 0x0100 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x6a7c [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 54 cksum 0x66b1 [ok]
+#5 1.005000 IP 10.0.0.2.5353 > 10.0.0.1.53: UDP len 27 DNS query 0x1235 A? nope.test.
+    dns id 0x1235 flags 0x0000 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x0195 [ok]
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 55 cksum 0x66af [ok]
+#6 2.000000 IP 10.0.0.2.40000 > 10.0.0.1.80: TCP [S] seq 100 win 29200 <mss 1460,sackOK,TS val 12345 ecr 0,wscale 7> len 0
+    tcp hlen 40 cksum 0xf4bf [ok] urg 0
+    ip tos 0x00 ttl 64 id 6 flags [none] off 0 len 60 cksum 0x66b4 [ok]
+#7 2.001000 IP 10.0.0.2.40000 > 10.0.0.1.80: TCP [.] seq 101 ack 1001 win 229 len 0
+    tcp hlen 20 cksum 0xfa0e [ok] urg 0
+    ip tos 0x00 ttl 64 id 7 flags [none] off 0 len 40 cksum 0x66c7 [ok]
+#8 2.002000 IP 10.0.0.2.40000 > 10.0.0.1.80: TCP [P.] seq 101 ack 1001 win 229 len 18
+    tcp hlen 20 cksum 0x1b55 [ok] urg 0
+    data "GET / HTTP/1.0\r\n\r\n"
+    ip tos 0x00 ttl 64 id 8 flags [none] off 0 len 58 cksum 0x66b4 [ok]
+#9 2.003000 IP 10.0.0.2.40000 > 10.0.0.1.80: TCP [F.] seq 119 ack 1019 win 229 len 0
+    tcp hlen 20 cksum 0xf9e9 [ok] urg 0
+    ip tos 0x00 ttl 64 id 9 flags [none] off 0 len 40 cksum 0x66c5 [ok]
+#10 2.004000 IP 10.0.0.2.40000 > 10.0.0.1.80: TCP [.] seq 120 ack 1020 win 229 len 0
+    tcp hlen 20 cksum 0xf9e8 [ok] urg 0
+    ip tos 0x00 ttl 64 id 10 flags [none] off 0 len 40 cksum 0x66c4 [ok]

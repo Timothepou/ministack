@@ -1,0 +1,1 @@
+ipfrag -m 300 -o "$OUT/f.pcap" "$IN/big.pcap" && ipfrag -r -o "$OUT/r.pcap" "$OUT/f.pcap" && pktdump "$OUT/r.pcap"

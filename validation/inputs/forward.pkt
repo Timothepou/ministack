@@ -1,0 +1,12 @@
+# Trafic à router par "router" (10.0.0.1, MTU 576, passerelle 10.0.0.254 pour 192.168/16).
+at 1.0
+udp src=10.0.0.2:1000 dst=192.168.1.10:2000 data="small"
+udp src=10.0.0.2:1000 dst=192.168.1.10:2000 data=fill:1200
+udp src=10.0.0.2:1000 dst=192.168.1.10:2000 data=fill:1200 df
+udp src=10.0.0.2:1000 dst=192.168.1.10:2000 data="x" ttl=1
+icmp echo src=10.0.0.2 dst=192.168.7.7 id=3 seq=1 ttl=2
+udp src=10.0.0.2:1000 dst=172.16.0.1:2000 data="x"
+udp src=10.0.0.2:1000 dst=10.0.0.3:2000 data="neighbour"
+icmp unreach src=10.0.0.2 dst=172.16.0.1 code=1 data=hex:4500001c00010000401166c80a0000010a000002
+ip src=10.0.0.2 dst=10.0.0.1 proto=99 data="??"
+ip src=10.0.0.2 dst=192.168.1.10 proto=17 id=50 mf data=fill:600

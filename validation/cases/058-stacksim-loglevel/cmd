@@ -1,0 +1,1 @@
+stacksim -l warn -c "$IN/alpha.conf" "$IN/arp.pcap"; stacksim -l error -s -c "$IN/alpha.conf" "$IN/arp.pcap"

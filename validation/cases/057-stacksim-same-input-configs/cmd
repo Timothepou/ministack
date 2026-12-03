@@ -1,0 +1,1 @@
+for c in alpha alpha-ws quiet smallmtu router; do echo "== $c"; stacksim -q -c "$IN/$c.conf" -w - "$IN/basic.pcap" | pktdump -; done

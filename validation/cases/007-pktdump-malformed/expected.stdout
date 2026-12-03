@@ -1,0 +1,37 @@
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 ETH [malformed: frame too short] len 11
+#2 1.001000 IP [malformed: truncated header]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#3 1.002000 IP 10.0.0.2 > 10.0.0.1: proto 17 len 1 [bad ip cksum]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 21 cksum 0x1234 [bad]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#4 1.003000 IP [malformed: bad total length]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#5 1.004000 IP [malformed: bad version]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#6 1.005000 IP [malformed: bad header length]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#7 1.006000 IP 10.0.0.2.1 > 10.0.0.1.7: UDP len 6
+    udp cksum 0xaa9a [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 34 cksum 0x66c6 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800 vlan 42 pcp 0
+#8 1.007000 02:00:00:00:00:02 > 02:00:00:00:00:01 ethertype 0x86dd (IPv6) len 23
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x86dd
+#9 1.008000 02:00:00:00:00:02 > 02:00:00:00:00:01 ethertype 0x1234 len 18
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x1234
+#10 1.009000 IP 10.0.0.2 > 10.0.0.1: ICMP [malformed: truncated header]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 30 cksum 0x57c8 [ok] opts RR{},EOL
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#11 1.010000 IP 10.0.0.2 > 10.0.0.1: proto 47 (GRE) len 3
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 23 cksum 0x66b1 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#12 1.011000 IP 10.0.0.2 > 10.0.0.1: UDP [malformed: truncated header]
+    ip tos 0x00 ttl 64 id 6 flags [none] off 0 len 22 cksum 0x66cf [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#13 1.012000 IP 10.0.0.2 > 10.0.0.1: ICMP echo request id 1 seq 1 len 1
+    icmp type 8 code 0 cksum 0x7ffd [ok]
+    ip tos 0x00 ttl 64 id 7 flags [none] off 0 len 37 cksum 0x1bca [ok] opts TS{len=4},EOL
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+13 frames, 555 bytes
+  arp 0 ipv4 10 icmp 2 udp 2 tcp 0 dns 0 frag 0 other 3
+  malformed 7 bad-cksum 1 truncated 0

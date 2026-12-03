@@ -1,0 +1,16 @@
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 1 len 1428 -> 2 fragments
+#3 10.0.0.2 > 10.0.0.1 id 2 len 3028 -> 4 fragments
+#4 10.0.0.2 > 10.0.0.1 id 3 len 1028 -> error: fragmentation needed and DF set
+#5 10.0.0.2 > 10.0.0.1 id 4 len 33 -> unchanged
+#6 10.0.0.2 > 10.0.0.1 id 5 len 732 -> unchanged
+in 6 out 9
+#1 1.000000 ARP who-has 10.0.0.1 tell 10.0.0.2
+#2 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 0 len 976 + proto UDP
+#3 1.001000 IP 10.0.0.2 > 10.0.0.1: frag id 1 off 976 len 432 proto UDP
+#4 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 0 len 976 + proto ICMP
+#5 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 976 len 976 + proto ICMP
+#6 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 1952 len 976 + proto ICMP
+#7 1.002000 IP 10.0.0.2 > 10.0.0.1: frag id 2 off 2928 len 80 proto ICMP
+#8 1.004000 IP 10.0.0.2.1000 > 10.0.0.1.7: UDP len 5
+#9 1.005000 IP 10.0.0.2 > 10.0.0.1: UDP [malformed: bad length]

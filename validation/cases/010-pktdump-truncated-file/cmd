@@ -1,0 +1,1 @@
+pktdump -s "$IN/truncated.pcap"

@@ -1,0 +1,31 @@
+#1 not IPv4, passed
+#2 10.0.0.2 > 10.0.0.1 id 10 off 0 len 16 + -> pending
+#3 10.0.0.2 > 10.0.0.1 id 10 off 16 len 16 -> complete, 52 bytes
+#4 10.0.0.2 > 10.0.0.1 id 11 off 24 len 4 -> pending
+#5 10.0.0.2 > 10.0.0.1 id 11 off 8 len 16 + -> pending
+#6 10.0.0.2 > 10.0.0.1 id 11 off 0 len 8 + -> complete, 48 bytes
+#7 10.0.0.2 > 10.0.0.1 id 12 off 0 len 16 + -> pending
+#8 10.0.0.2 > 10.0.0.1 id 12 off 8 len 8 + -> pending
+#9 10.0.0.2 > 10.0.0.1 id 12 off 16 len 4 -> complete, 40 bytes
+#10 10.0.0.2 > 10.0.0.1 id 13 off 0 len 8 + -> pending
+#11 10.0.0.2 > 10.0.0.1 id 14 off 64 len 6 -> pending
+#12 10.0.0.2 > 10.0.0.1 id 15 off 0 len 3 + -> error: invalid fragment
+#13 10.0.0.2 > 10.0.0.1 id 16 off 8 len 8 -> pending
+#14 10.0.0.2 > 10.0.0.1 id 16 off 16 len 8 -> error: conflicting last fragment
+in 14 out 4 completed 3 timeouts 0 overlaps 1 errors 2 evicted 0 pending 2
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.000000 ARP 10.0.0.2 is-at 02:00:00:00:00:02
+    arp op 2 sha 02:00:00:00:00:02 spa 10.0.0.2 tha 02:00:00:00:00:01 tpa 10.0.0.1
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0806
+#2 1.002000 IP 10.0.0.2.5000 > 10.0.0.1.7: UDP len 24
+    udp cksum none
+    ip tos 0x00 ttl 64 id 10 flags [none] off 0 len 52 cksum 0x66ad [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#3 1.005000 IP 10.0.0.2.5001 > 10.0.0.1.7: UDP len 20
+    udp cksum none
+    ip tos 0x00 ttl 64 id 11 flags [none] off 0 len 48 cksum 0x66b0 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800
+#4 1.008000 IP 10.0.0.2.5002 > 10.0.0.1.7: UDP len 12
+    udp cksum none
+    ip tos 0x00 ttl 64 id 12 flags [none] off 0 len 40 cksum 0x66b7 [ok]
+    eth 02:00:00:00:00:02 > 02:00:00:00:00:01 type 0x0800

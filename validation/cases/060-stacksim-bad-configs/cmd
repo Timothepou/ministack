@@ -1,0 +1,1 @@
+for c in bad_mac bad_key bad_route bad_syntax missing; do stacksim -c "$IN/$c.conf" "$IN/basic.pcap"; echo "status $?"; done

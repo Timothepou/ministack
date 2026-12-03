@@ -1,0 +1,69 @@
+1.000000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.001000 udp   10.0.0.2:3000 -> port 53, 26 bytes
+1.001000 dns   query 0x0001 rd A? www.test. from 10.0.0.2 -> NOERROR, 2 answer(s)
+1.002000 udp   10.0.0.2:3000 -> port 53, 26 bytes
+1.002000 dns   query 0x0002 A? WWW.TEST. from 10.0.0.2 -> NOERROR, 2 answer(s)
+1.003000 udp   10.0.0.2:3000 -> port 53, 27 bytes
+1.003000 dns   query 0x0003 ANY? mail.test. from 10.0.0.2 -> NOERROR, 1 answer(s)
+1.004000 udp   10.0.0.2:3000 -> port 53, 27 bytes
+1.004000 dns   query 0x0004 MX? mail.test. from 10.0.0.2 -> NOERROR, 0 answer(s)
+1.005000 udp   10.0.0.2:3000 -> port 53, 30 bytes
+1.005000 dns   query 0x0005 A? nowhere.test. from 10.0.0.2 -> NXDOMAIN, 0 answer(s)
+1.006000 udp   10.0.0.2:3000 -> port 53, 17 bytes
+1.006000 dns   query 0x0006 NS? . from 10.0.0.2 -> NXDOMAIN, 0 answer(s)
+1.007000 udp   10.0.0.2:3000 -> port 53, 24 bytes
+1.007000 dns   query 0x0007 TYPE999? x.test. from 10.0.0.2 -> NXDOMAIN, 0 answer(s)
+1.008000 udp   10.0.0.2:3001 -> port 53, 18 bytes
+1.008000 dns   ignoring bad message from 10.0.0.2: compression loop
+1.009000 udp   10.0.0.2:3002 -> port 53, 6 bytes
+1.009000 dns   ignoring bad message from 10.0.0.2: truncated message
+1.010000 udp   10.0.0.2:3003 -> port 53, 42 bytes
+1.010000 dns   ignoring bad message from 10.0.0.2: not a query
+1.011000 udp   10.0.0.2:3004 -> port 53, 26 bytes
+1.011000 dns   query 0x000b rd A? a. A? b. from 10.0.0.2 -> FORMERR, 0 answer(s)
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.001000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 58 DNS response 0x0001 NOERROR aa A? www.test. 2/0/0 A 10.0.0.80 A 10.0.0.81
+    dns id 0x0001 flags 0x8500 qd 1 an 2 ns 0 ar 0
+    an www.test. A 10.0.0.80 ttl 600
+    an www.test. A 10.0.0.81 ttl 600
+    udp cksum 0x6827 [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 86 cksum 0x6694 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#2 1.002000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 58 DNS response 0x0002 NOERROR aa A? WWW.TEST. 2/0/0 A 10.0.0.80 A 10.0.0.81
+    dns id 0x0002 flags 0x8400 qd 1 an 2 ns 0 ar 0
+    an WWW.TEST. A 10.0.0.80 ttl 600
+    an WWW.TEST. A 10.0.0.81 ttl 600
+    udp cksum 0xc9a6 [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 86 cksum 0x6693 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#3 1.003000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 43 DNS response 0x0003 NOERROR aa ANY? mail.test. 1/0/0 A 10.0.0.25
+    dns id 0x0003 flags 0x8400 qd 1 an 1 ns 0 ar 0
+    an mail.test. A 10.0.0.25 ttl 600
+    udp cksum 0x1e11 [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 71 cksum 0x66a1 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#4 1.004000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 27 DNS response 0x0004 NOERROR aa MX? mail.test. 0/0/0
+    dns id 0x0004 flags 0x8400 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x91fe [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 55 cksum 0x66b0 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#5 1.005000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 30 DNS response 0x0005 NXDOMAIN aa A? nowhere.test. 0/0/0
+    dns id 0x0005 flags 0x8403 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x2c0f [ok]
+    ip tos 0x00 ttl 64 id 5 flags [none] off 0 len 58 cksum 0x66ac [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#6 1.006000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 17 DNS response 0x0006 NXDOMAIN aa NS? . 0/0/0
+    dns id 0x0006 flags 0x8403 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x58c2 [ok]
+    ip tos 0x00 ttl 64 id 6 flags [none] off 0 len 45 cksum 0x66b8 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#7 1.007000 IP 10.0.0.1.53 > 10.0.0.2.3000: UDP len 24 DNS response 0x0007 NXDOMAIN aa TYPE999? x.test. 0/0/0
+    dns id 0x0007 flags 0x8403 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x786b [ok]
+    ip tos 0x00 ttl 64 id 7 flags [none] off 0 len 52 cksum 0x66b0 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#8 1.011000 IP 10.0.0.1.53 > 10.0.0.2.3004: UDP len 19 DNS response 0x000b FORMERR aa A? a. 0/0/0
+    dns id 0x000b flags 0x8501 qd 1 an 0 ns 0 ar 0
+    udp cksum 0x5756 [ok]
+    ip tos 0x00 ttl 64 id 8 flags [none] off 0 len 47 cksum 0x66b4 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800

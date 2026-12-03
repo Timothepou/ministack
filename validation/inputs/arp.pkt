@@ -1,0 +1,13 @@
+# Variantes ARP reçues par alpha.
+at 1.0
+arp request sha=02:00:00:00:00:02 spa=10.0.0.2 tpa=10.0.0.1
+arp request sha=02:00:00:00:00:03 spa=10.0.0.3 tpa=10.0.0.9
+arp request sha=02:00:00:00:00:02 spa=10.0.0.2 tpa=10.0.0.2
+arp reply sha=02:00:00:00:00:22 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+arp request sha=02:00:00:00:00:04 spa=0.0.0.0 tpa=10.0.0.1
+arp request sha=02:00:00:00:00:66 spa=10.0.0.1 tpa=10.0.0.1
+arp request sha=02:00:00:00:00:05 spa=10.0.0.5 tpa=10.0.0.1 op=9
+raw data=hex:020000000001020000000007080600010800060400
+arp request sha=02:00:00:00:00:06 spa=10.0.0.6 tpa=10.0.0.1 eth.dst=02:00:00:00:00:99
+at 70
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=1 seq=1 data="after expiry"

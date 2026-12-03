@@ -1,0 +1,1 @@
+pktgen -o "$OUT/g.pcap" - >/dev/null && ipfrag -r -t 0.5 "$OUT/g.pcap"

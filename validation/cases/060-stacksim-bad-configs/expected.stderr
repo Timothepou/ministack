@@ -1,0 +1,5 @@
+stacksim: $IN/bad_mac.conf: line 2: [host] mac: bad unicast MAC address
+stacksim: $IN/bad_key.conf: line 7: unknown key 'backlog' in section [tcp]
+stacksim: $IN/bad_route.conf: line 6: [route] add: gateway is not on the local network
+stacksim: $IN/bad_syntax.conf: line 4: bad section header
+stacksim: $IN/missing.conf: cannot read '$IN/missing.conf': No such file or directory

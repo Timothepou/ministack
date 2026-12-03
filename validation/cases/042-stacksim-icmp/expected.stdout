@@ -1,0 +1,28 @@
+1.000000 arp   recv 10.0.0.2 is-at 02:00:00:00:00:02
+1.001000 icmp  echo request from 10.0.0.2 id=1 seq=1
+1.002000 icmp  echo request from 10.0.0.2 id=1 seq=2
+1.003000 icmp  echo request from 10.0.0.2 id=1 seq=3
+1.004000 drop  ICMP from 10.0.0.2: bad checksum
+1.005000 icmp  echo request from 10.0.0.2 id=1 seq=5
+1.006000 drop  IPv4 to 10.0.0.77: not for us
+1.007000 icmp  timestamp request from 10.0.0.2
+1.008000 icmp  port unreachable from 10.0.0.2
+1.009000 icmp  time exceeded in-transit from 10.0.0.2
+1.010000 icmp  echo request from 10.0.0.2 id=65535 seq=65535
+# pcap 2.4 link EN10MB snaplen 65535
+#1 1.001000 IP 10.0.0.1 > 10.0.0.2: ICMP echo reply id 1 seq 1 len 0
+    icmp type 0 code 0 cksum 0xfffd [ok]
+    ip tos 0x00 ttl 64 id 1 flags [none] off 0 len 28 cksum 0x66de [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#2 1.002000 IP 10.0.0.1 > 10.0.0.2: ICMP echo reply id 1 seq 2 len 56
+    icmp type 0 code 0 cksum 0x1dff [ok]
+    ip tos 0x00 ttl 64 id 2 flags [none] off 0 len 84 cksum 0x66a5 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#3 1.003000 IP 10.0.0.1 > 10.0.0.2: ICMP echo reply id 1 seq 3 len 1400
+    icmp type 0 code 0 cksum 0xdc1e [ok]
+    ip tos 0x00 ttl 64 id 3 flags [none] off 0 len 1428 cksum 0x6164 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800
+#4 1.010000 IP 10.0.0.1 > 10.0.0.2: ICMP echo reply id 65535 seq 65535 len 4
+    icmp type 0 code 0 cksum 0x3336 [ok]
+    ip tos 0x00 ttl 64 id 4 flags [none] off 0 len 32 cksum 0x66d7 [ok]
+    eth 02:00:00:00:00:01 > 02:00:00:00:00:02 type 0x0800

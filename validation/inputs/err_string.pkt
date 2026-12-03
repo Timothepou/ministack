@@ -1,0 +1,1 @@
+udp src=10.0.0.2:1 dst=10.0.0.1:7 data="bad \q escape"

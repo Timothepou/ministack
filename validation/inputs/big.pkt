@@ -1,0 +1,8 @@
+# Gros datagrammes pour ipfrag.
+at 1.0
+arp request sha=02:00:00:00:00:02 spa=10.0.0.2 tpa=10.0.0.1
+udp src=10.0.0.2:1000 dst=10.0.0.1:7 data=fill:1400
+icmp echo src=10.0.0.2 dst=10.0.0.1 id=9 seq=1 data=fill:3000
+udp src=10.0.0.2:1000 dst=10.0.0.1:7 data=fill:1000 df
+udp src=10.0.0.2:1000 dst=10.0.0.1:7 data="small"
+ip src=10.0.0.2 dst=10.0.0.1 proto=17 data=fill:700 ipopts=hex:94040000.0701030000000000 vlan=12

@@ -1,0 +1,15 @@
+# Réponses du pair 10.0.0.2 au ping et au client TCP de l'hôte "client".
+at 1.0005
+arp reply sha=02:00:00:00:00:02 spa=10.0.0.2 tha=02:00:00:00:00:01 tpa=10.0.0.1
+icmp reply src=10.0.0.2 dst=10.0.0.1 id=0x4d53 seq=1 data=hex:101112131415161718191a1b1c1d1e1f
+at 2.0004
+icmp reply src=10.0.0.2 dst=10.0.0.1 id=0x4d53 seq=2 data=hex:101112131415161718191a1b1c1d1e1f
+icmp reply src=10.0.0.2 dst=10.0.0.1 id=0x1111 seq=2
+at 5.001
+tcp src=10.0.0.2:7 dst=10.0.0.1:40000 flags=SA seq=9000 ack=5001 win=4096 mss=8
+at 5.002
+tcp src=10.0.0.2:7 dst=10.0.0.1:40000 flags=A seq=9001 ack=5009 win=4096
+at 5.003
+tcp src=10.0.0.2:7 dst=10.0.0.1:40000 flags=PA seq=9001 ack=5012 win=4096 data="hello world"
+at 5.010
+tcp src=10.0.0.2:7 dst=10.0.0.1:40000 flags=FA seq=9012 ack=5013 win=4096
